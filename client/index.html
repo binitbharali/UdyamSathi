@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UdyamSathi — Government Scheme Matching Platform for Micro-Enterprises</title>
+  
+  <!-- Bootstrap 5 CSS & Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- NAVBAR (Vanilla HTML/CSS/Bootstrap Implementation of src/components/Navbar.tsx) -->
+  <header class="site-header" id="main-header">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between py-2.5">
+        
+        <!-- Brand Logo & Tagline -->
+        <div id="nav-brand-logo" class="nav-brand-wrapper" role="button" tabindex="0" title="Go to UdyamSathi Home">
+          <div class="nav-brand-icon">
+            <i class="bi bi-buildings-fill fs-5"></i>
+          </div>
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="nav-brand-title">UDYAM<span class="brand-accent">SAATHI</span></span>
+              <span class="nav-civic-badge d-none d-sm-inline-block">Civic-Tech</span>
+            </div>
+            <p class="nav-brand-tagline d-none d-md-block" id="nav-brand-tagline">
+              The Right Support. For Your Business. At the Right Time.
+            </p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Items -->
+        <nav class="d-none d-md-flex align-items-center gap-2" id="nav-desktop-actions">
+          
+          <!-- Explore Support -->
+          <button id="nav-btn-explore" class="nav-action-btn" type="button">
+            <i class="bi bi-compass text-secondary"></i>
+            <span id="nav-text-explore">EXPLORE SUPPORT</span>
+          </button>
+
+          <!-- Ask UdyamSathi (AI Assistant) -->
+          <button id="nav-btn-ai" class="nav-action-btn" type="button">
+            <i class="bi bi-chat-square-text-fill text-warning"></i>
+            <span>Ask UdyamSathi</span>
+          </button>
+
+          <!-- Saved Schemes with Counter Badge -->
+          <button id="nav-btn-saved" class="nav-action-btn" type="button">
+            <i class="bi bi-bookmark-fill text-secondary"></i>
+            <span>Saved</span>
+            <span id="nav-saved-count" class="nav-saved-badge d-none">0</span>
+          </button>
+
+          <!-- Language Selector Dropdown -->
+          <div class="dropdown" id="nav-lang-dropdown">
+            <button id="nav-btn-lang" class="nav-lang-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Change Language">
+              <i class="bi bi-translate text-secondary"></i>
+              <span id="nav-current-lang-code" class="text-uppercase">EN</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end nav-lang-menu shadow-lg" aria-labelledby="nav-btn-lang">
+              <li>
+                <button class="nav-lang-item lang-select-btn active" type="button" data-lang="en" id="lang-opt-en">
+                  <span>English</span>
+                  <span class="nav-lang-code-tag">EN</span>
+                </button>
+              </li>
+              <li>
+                <button class="nav-lang-item lang-select-btn" type="button" data-lang="hi" id="lang-opt-hi">
+                  <span>हिंदी (Hindi)</span>
+                  <span class="nav-lang-code-tag">HI</span>
+                </button>
+              </li>
+              <li>
+                <button class="nav-lang-item lang-select-btn" type="button" data-lang="as" id="lang-opt-as">
+                  <span>অসমীয়া (Assamese)</span>
+                  <span class="nav-lang-code-tag">AS</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Primary Call To Action: Check Matches -->
+          <button id="nav-btn-check-matches" class="nav-cta-primary" type="button">
+            <i class="bi bi-stars"></i>
+            <span id="nav-text-check-matches">CHECK MY SCHEME MATCHES</span>
+          </button>
+
+          <!-- Admin Portal Access Button -->
+          <button id="nav-btn-admin" class="nav-btn-admin" type="button" title="Administrator Portal">
+            <i class="bi bi-lock-fill"></i>
+            <span>Admin</span>
+          </button>
+        </nav>
+
+        <!-- Mobile Header Controls (Quick CTA & Hamburger Toggle) -->
+        <div class="d-flex d-md-none align-items-center gap-2">
+          <button id="nav-mobile-check-matches" class="nav-mobile-quick-cta" type="button">
+            <span id="nav-mobile-text-check-matches">CHECK MATCHES</span>
+          </button>
+          <button id="nav-btn-mobile-toggle" class="nav-mobile-toggle-btn" type="button" aria-label="Toggle mobile menu" aria-expanded="false" data-bs-toggle="collapse" data-bs-target="#nav-mobile-menu">
+            <i class="bi bi-list" id="nav-mobile-toggle-icon"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu (Collapsible for Small Screens) -->
+    <div class="collapse d-md-none nav-mobile-drawer" id="nav-mobile-menu">
+      <!-- Language Selection Bar -->
+      <div class="d-flex align-items-center justify-content-between pb-2 mb-2 border-bottom">
+        <span class="text-xs fw-bold text-secondary text-uppercase">Select Language</span>
+        <div class="d-flex gap-1.5" id="nav-mobile-lang-pills">
+          <button type="button" class="nav-mobile-lang-pill lang-select-btn active" data-lang="en">EN</button>
+          <button type="button" class="nav-mobile-lang-pill lang-select-btn" data-lang="hi">हिंदी</button>
+          <button type="button" class="nav-mobile-lang-pill lang-select-btn" data-lang="as">অসমীয়া</button>
+        </div>
+      </div>
+
+      <!-- Mobile Links -->
+      <div class="d-flex flex-column gap-1">
+        <button id="nav-mobile-btn-explore" class="nav-mobile-item-btn" type="button">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-compass text-secondary"></i>
+            <span id="nav-mobile-text-explore">Explore Support</span>
+          </div>
+        </button>
+
+        <button id="nav-mobile-btn-ai" class="nav-mobile-item-btn" type="button">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-chat-square-text-fill text-warning"></i>
+            <span>Ask UdyamSathi (AI)</span>
+          </div>
+        </button>
+
+        <button id="nav-mobile-btn-saved" class="nav-mobile-item-btn" type="button">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-bookmark-fill text-secondary"></i>
+            <span>Saved Schemes</span>
+          </div>
+          <span id="nav-mobile-saved-count" class="nav-saved-badge d-none">0</span>
+        </button>
+
+        <button id="nav-mobile-btn-admin" class="nav-mobile-item-btn border-top mt-1 pt-2" type="button">
+          <div class="d-flex align-items-center gap-2 text-secondary">
+            <i class="bi bi-lock-fill"></i>
+            <span>Admin Portal (Authorized Only)</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER (Views) -->
+  <main class="flex-grow-1">
+
+    <!-- 1. HOME VIEW (Vanilla HTML/CSS/Bootstrap Implementation of src/components/HeroSection.tsx) -->
+    <section id="view-home" class="hero-section">
+      <!-- Background Ambient Blur Accents -->
+      <div class="hero-bg-accent-1"></div>
+      <div class="hero-bg-accent-2"></div>
+
+      <div class="container hero-content-wrapper">
+        
+        <!-- Top Tagline Pill -->
+        <div class="d-flex justify-content-center mb-4">
+          <div class="hero-tagline-pill" id="hero-tagline-pill">
+            <i class="bi bi-stars text-amber-700"></i>
+            <span id="hero-tagline-text">The Right Support. For Your Business. At the Right Time.</span>
+          </div>
+        </div>
+
+        <!-- Hero Title & Subheading -->
+        <div class="text-center mx-auto" style="max-width: 54rem;">
+          <h1 class="hero-main-title" id="hero-headline">
+            Government Support, Matched to Your Business.
+          </h1>
+          <p class="hero-main-subhead" id="hero-subhead">
+            Tell us about yourself and your business. UdyamSathi finds government schemes and support that may fit your needs.
+          </p>
+
+          <!-- Action CTAs -->
+          <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center gap-3 pt-2">
+            <button id="hero-btn-check-matches" class="hero-btn-primary w-100 w-sm-auto" type="button">
+              <span id="hero-cta-check-text">CHECK MY SCHEME MATCHES</span>
+              <i class="bi bi-arrow-right hero-btn-arrow fs-6"></i>
+            </button>
+            <button id="hero-btn-explore" class="hero-btn-secondary w-100 w-sm-auto" type="button">
+              <span id="hero-cta-explore-text">EXPLORE SUPPORT</span>
+            </button>
+          </div>
+
+          <!-- Priority Focus Badges -->
+          <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 pt-4 mt-2">
+            <span class="text-secondary small fw-bold">Priority Focus:</span>
+            <span class="hero-focus-badge">👩 Women Entrepreneurs</span>
+            <span class="hero-focus-badge">🌱 SC / ST Business Owners</span>
+            <span class="hero-focus-badge">♿ Divyangjan (PwD)</span>
+            <span class="hero-focus-badge">🪡 Traditional Artisans & Vishwakarmas</span>
+            <span class="hero-focus-badge">🏡 Rural & Micro Enterprises</span>
+          </div>
+        </div>
+
+        <!-- Simple 3-Step Discovery Flow -->
+        <div class="mt-5 pt-3 pt-md-4">
+          <div class="text-center mb-4 pb-2">
+            <h2 class="hero-flow-header-label">Simple 3-Step Discovery Flow</h2>
+            <p class="hero-flow-header-title mb-0" id="hero-how-it-works-title">
+              How UdyamSathi Works For You
+            </p>
+          </div>
+
+          <div class="row g-4 justify-content-center">
+            
+            <!-- Step 1 Card -->
+            <div class="col-md-4">
+              <div class="hero-step-card">
+                <div class="hero-step-badge step-badge-1">01</div>
+                <h3 class="hero-step-title" id="hero-step1-title">Tell Us</h3>
+                <p class="hero-step-desc" id="hero-step1-desc">
+                  Tell us about yourself, your community, and your business needs in 2 minutes.
+                </p>
+                <div class="hero-step-footer step-footer-1">
+                  <i class="bi bi-check-circle-fill text-amber-600"></i>
+                  <span>No complex documents needed</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 Card (Featured with Amber Highlight) -->
+            <div class="col-md-4">
+              <div class="hero-step-card featured">
+                <div class="hero-step-badge step-badge-2">02</div>
+                <h3 class="hero-step-title" id="hero-step2-title">Get Matched</h3>
+                <p class="hero-step-desc" id="hero-step2-desc">
+                  Our rule-based engine identifies verified government support and explains why you match.
+                </p>
+                <div class="hero-step-footer step-footer-2">
+                  <i class="bi bi-check-circle-fill text-emerald-600"></i>
+                  <span>Transparent scoring & match reasons</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 Card -->
+            <div class="col-md-4">
+              <div class="hero-step-card">
+                <div class="hero-step-badge step-badge-3">03</div>
+                <h3 class="hero-step-title" id="hero-step3-title">Take Action</h3>
+                <p class="hero-step-desc" id="hero-step3-desc">
+                  Prepare required documents, follow step-by-step roadmaps, and apply on official portals.
+                </p>
+                <div class="hero-step-footer step-footer-3">
+                  <i class="bi bi-check-circle-fill text-indigo-600"></i>
+                  <span>Direct official portal links & checklists</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Civic-Tech Trust & Transparency Metrics Bar -->
+        <div class="hero-metrics-bar">
+          <div class="row text-center g-3">
+            <div class="col-6 col-md-3">
+              <div class="p-2">
+                <div class="hero-metric-val text-dark">100%</div>
+                <div class="hero-metric-label">Free & Non-commercial</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="p-2">
+                <div class="hero-metric-val text-amber-700">₹10K - ₹5Cr</div>
+                <div class="hero-metric-label">Verified Loan & Grant Schemes</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="p-2">
+                <div class="hero-metric-val text-dark">Rule-Based</div>
+                <div class="hero-metric-label">Deterministic Scoring Engine</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="p-2">
+                <div class="hero-metric-val text-emerald-700">Privacy-First</div>
+                <div class="hero-metric-label">No Document Upload Required</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. QUESTIONNAIRE VIEW -->
+    <section id="view-questionnaire" class="py-5 d-none">
+      <div class="container">
+        <div id="onboarding-wizard-root"></div>
+      </div>
+    </section>
+
+    <!-- 3. DASHBOARD VIEW -->
+    <section id="view-dashboard" class="py-5 d-none">
+      <div class="container">
+        <div id="dashboard-view-root"></div>
+      </div>
+    </section>
+
+    <!-- 4. EXPLORE DIRECTORY VIEW -->
+    <section id="view-explore" class="py-5 d-none">
+      <div class="container">
+        <div id="explore-directory-root"></div>
+      </div>
+    </section>
+
+    <!-- 5. ADMIN LOGIN VIEW -->
+    <section id="view-admin_login" class="py-5 d-none">
+      <div class="container">
+        <div class="row justify-content-center py-5">
+          <div class="col-md-5">
+            <div class="card border rounded-4 shadow-sm bg-white p-4 p-md-5">
+              <div class="text-center mb-4">
+                <div class="rounded-circle bg-primary-subtle text-primary d-inline-flex p-3 fs-3 mb-2">
+                  <i class="bi bi-shield-lock-fill"></i>
+                </div>
+                <h4 class="fw-bold text-dark mb-1">🔐 UdyamSathi Admin</h4>
+                <p class="text-muted small">Authorized administrators only.</p>
+              </div>
+
+              <div class="alert alert-danger d-none" id="adminLoginAlert"></div>
+
+              <form id="adminLoginForm">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small">Administrator Password</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="adminPasswordInput" placeholder="Enter administrator password" required>
+                    <button class="btn btn-outline-secondary" type="button" id="btn-toggle-admin-pass">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2.5 fw-bold" id="btn-admin-submit-login">
+                  Login to Admin Portal
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ADMIN DASHBOARD VIEW -->
+    <section id="view-admin_dashboard" class="py-5 d-none">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+          <div>
+            <h3 class="fw-bold text-dark mb-0">UdyamSathi Admin Portal</h3>
+            <div class="text-muted small">Government Schemes Repository & Audit Management</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-success btn-sm fw-bold" id="btn-admin-add-scheme">
+              <i class="bi bi-plus-lg me-1"></i>Add Scheme
+            </button>
+            <button class="btn btn-outline-primary btn-sm fw-bold" id="btn-admin-bulk-import">
+              <i class="bi bi-cloud-upload me-1"></i>Bulk JSON Import
+            </button>
+            <button class="btn btn-outline-danger btn-sm" id="btn-admin-logout">
+              <i class="bi bi-box-arrow-right me-1"></i>Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <div class="p-3 bg-white rounded-3 border shadow-2xs">
+              <div class="text-xs text-muted text-uppercase fw-bold">Total Schemes</div>
+              <div class="fs-4 fw-bold text-primary" id="kpi-total-schemes">0</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="p-3 bg-white rounded-3 border shadow-2xs">
+              <div class="text-xs text-muted text-uppercase fw-bold">Active in Catalog</div>
+              <div class="fs-4 fw-bold text-success" id="kpi-active-schemes">0</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="p-3 bg-white rounded-3 border shadow-2xs">
+              <div class="text-xs text-muted text-uppercase fw-bold">Archived Schemes</div>
+              <div class="fs-4 fw-bold text-secondary" id="kpi-archived-schemes">0</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="p-3 bg-white rounded-3 border shadow-2xs">
+              <div class="text-xs text-muted text-uppercase fw-bold">Audit Records</div>
+              <div class="fs-4 fw-bold text-dark" id="kpi-recent-audits">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <ul class="nav nav-tabs mb-4">
+          <li class="nav-item">
+            <a class="nav-link active admin-nav-tab fw-semibold" href="#" data-admin-tab="schemes">
+              <i class="bi bi-table me-1"></i>Scheme Repository
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link admin-nav-tab fw-semibold" href="#" data-admin-tab="audit">
+              <i class="bi bi-clock-history me-1"></i>Audit Trail
+            </a>
+          </li>
+        </ul>
+
+        <!-- Schemes Pane -->
+        <div id="admin-pane-schemes">
+          <div class="card border rounded-3 bg-white shadow-2xs overflow-hidden">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light">
+                  <tr>
+                    <th>Scheme ID</th>
+                    <th>Official Name & Ministry</th>
+                    <th>Code</th>
+                    <th>Benefits Highlight</th>
+                    <th>Last Verified</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminSchemesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit Logs Pane -->
+        <div id="admin-pane-audit" class="d-none">
+          <div class="card border rounded-3 bg-white shadow-2xs overflow-hidden">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light">
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Action</th>
+                    <th>Target ID</th>
+                    <th>Details</th>
+                    <th>Admin User</th>
+                  </tr>
+                </thead>
+                <tbody id="adminAuditLogsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING AI ASSISTANT TRIGGER BUTTON -->
+  <button id="floating-ai-trigger" class="floating-ai-btn" type="button" aria-label="Open Ask UdyamSathi AI Counselor">
+    <i class="bi bi-sparkles sparkle-icon"></i>
+    <span>Ask UdyamSathi AI</span>
+  </button>
+
+  <!-- FOOTER ROOT (POPULATED DYNAMICALLY VIA footer.js) -->
+  <div id="app-footer-root" class="mt-auto"></div>
+
+  <!-- SCHEME DOSSIER MODAL (REUSABLE VANILLA JS / BOOTSTRAP MODAL) -->
+  <div class="modal fade" id="schemeDetailModal" tabindex="-1" aria-labelledby="modalSchemeName" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden" id="schemeDetailModalContent">
+        <!-- Populated dynamically via schemeDetailModal.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ASK UDYAMSATHI AI OFFCANVAS DRAWER -->
+  <div class="offcanvas offcanvas-end border-0 shadow-2xl" tabindex="-1" id="aiAssistantDrawer" style="width: 480px; max-width: 92vw;">
+    <!-- Drawer Header -->
+    <div class="modal-scheme-header p-3.5 p-sm-4 d-flex align-items-center justify-content-between shrink-0">
+      <div class="d-flex align-items-center gap-2.5">
+        <div class="w-9 h-9 rounded-3 bg-warning text-dark d-flex align-items-center justify-content-center fw-bold shadow-2xs" style="width: 36px; height: 36px;">
+          <i class="bi bi-sparkles fs-5 text-dark"></i>
+        </div>
+        <div>
+          <div class="d-flex align-items-center gap-1.5">
+            <h6 class="fw-bold text-white mb-0 fs-6">Ask UdyamSathi AI</h6>
+            <span class="badge bg-amber-500-subtle text-warning border border-warning-subtle text-2xs px-1.5 py-0.5 fw-bold">
+              Verified Govt Data
+            </span>
+          </div>
+          <div class="text-xs text-white-50">Empathetic civic-tech counselor for Indian micro-entrepreneurs</div>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-1">
+        <button
+          type="button"
+          id="aiChatClearBtn"
+          class="btn btn-sm btn-dark text-light border-secondary p-1.5 rounded-2"
+          title="Reset conversation"
+          aria-label="Reset conversation"
+        >
+          <i class="bi bi-arrow-counterclockwise fs-6"></i>
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-dark text-light border-secondary p-1.5 rounded-2"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close AI Assistant"
+        >
+          <i class="bi bi-x-lg fs-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="offcanvas-body d-flex flex-column p-0 bg-white">
+      <!-- Optional User Profile Context Banner -->
+      <div id="aiUserContextPill" class="px-3 pt-3 pb-1 d-none"></div>
+
+      <!-- Messages Scroll Area -->
+      <div class="flex-grow-1 overflow-y-auto p-3 p-sm-4" id="aiChatMessages" style="min-height: 280px;">
+        <!-- Populated dynamically via aiDrawer.js -->
+      </div>
+
+      <!-- Quick Inquiry Suggestions -->
+      <div class="p-3 bg-light border-top shrink-0">
+        <div class="text-2xs text-secondary text-uppercase fw-bold tracking-wider mb-1.5">
+          <i class="bi bi-lightbulb me-1 text-warning"></i>Suggested Inquiries
+        </div>
+        <div class="d-flex gap-1.5 overflow-x-auto pb-1" id="aiQuickPromptsContainer">
+          <!-- Populated dynamically via aiDrawer.js -->
+        </div>
+      </div>
+
+      <!-- Bottom Input Form -->
+      <div class="p-3 bg-white border-top shrink-0">
+        <form id="aiChatForm" class="d-flex align-items-center gap-2">
+          <input
+            type="text"
+            class="form-control form-control-sm rounded-3 py-2 px-3 text-xs"
+            id="aiChatInput"
+            placeholder="Ask about schemes, subsidies, loans, or documents..."
+            required
+            autocomplete="off"
+          />
+          <button class="btn btn-warning text-dark btn-sm fw-bold px-3 py-2 rounded-3 shrink-0" type="submit" id="aiChatSubmitBtn">
+            <i class="bi bi-send-fill me-1"></i>Send
+          </button>
+        </form>
+        <div class="text-center mt-2 text-2xs text-muted">
+          Grounded in official scheme data. Final eligibility is determined by the respective government authority.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN SCHEME EDIT MODAL -->
+  <div class="modal fade" id="adminSchemeEditModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold" id="editModalTitle">Edit Scheme</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="adminSchemeEditForm">
+          <div class="modal-body p-4">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">Scheme ID (Unique)</label>
+                <input type="text" class="form-control" id="edit-scheme-id" required>
+              </div>
+              <div class="col-md-5">
+                <label class="form-label small fw-semibold">Official Scheme Name</label>
+                <input type="text" class="form-control" id="edit-official-name" required>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small fw-semibold">Short Code</label>
+                <input type="text" class="form-control" id="edit-short-code">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Ministry / Department</label>
+                <input type="text" class="form-control" id="edit-ministry" required>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small fw-semibold">Status</label>
+                <select class="form-select" id="edit-status">
+                  <option value="ACTIVE">ACTIVE</option>
+                  <option value="DRAFT">DRAFT</option>
+                  <option value="ARCHIVED">ARCHIVED</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small fw-semibold">Growth Stage</label>
+                <select class="form-select" id="edit-growth-stage">
+                  <option value="START">1. START</option>
+                  <option value="FUND">2. FUND</option>
+                  <option value="BUILD">3. BUILD</option>
+                  <option value="GROW">4. GROW</option>
+                  <option value="SCALE">5. SCALE</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Benefits Summary (1-2 sentences)</label>
+                <input type="text" class="form-control" id="edit-summary" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Full Description</label>
+                <textarea class="form-control" id="edit-description" rows="2" required></textarea>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">Max Loan Amount</label>
+                <input type="text" class="form-control" id="edit-max-loan">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">Subsidy Percentage</label>
+                <input type="text" class="form-control" id="edit-subsidy">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">Interest Subvention</label>
+                <input type="text" class="form-control" id="edit-interest">
+              </div>
+              <div class="col-md-8">
+                <label class="form-label small fw-semibold">Official Application URL</label>
+                <input type="url" class="form-control" id="edit-app-url" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">Last Verified Date</label>
+                <input type="date" class="form-control" id="edit-last-verified">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Eligible Categories (comma separated)</label>
+                <input type="text" class="form-control" id="edit-categories">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Eligible Genders (comma separated)</label>
+                <input type="text" class="form-control" id="edit-genders">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Applicable Sectors (comma separated, 'ALL' for any)</label>
+                <input type="text" class="form-control" id="edit-sectors">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Applicable States (comma separated, 'ALL' for All-India)</label>
+                <input type="text" class="form-control" id="edit-states">
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Support Types (LOANS_CREDIT, SUBSIDIES, TRAINING_SKILLS, EQUIPMENT_TOOLS, MARKET_ACCESS, DIGITALISATION)</label>
+                <input type="text" class="form-control" id="edit-support-types">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary fw-bold">Save Scheme</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN BULK IMPORT MODAL -->
+  <div class="modal fade" id="adminBulkImportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold">Bulk Scheme JSON Import</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="adminBulkImportForm">
+          <div class="modal-body p-4">
+            <p class="text-secondary small mb-3">Paste a JSON array of scheme definitions to import or update in bulk.</p>
+            <textarea class="form-control font-monospace text-xs" id="import-json-payload" rows="10" placeholder='[ { "id": "scheme-id", "official_name": "Scheme Name", ... } ]' required></textarea>
+            <div id="import-status-box" class="d-none"></div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary fw-bold">Import Schemes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Main Vanilla JS Client Entrypoint -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

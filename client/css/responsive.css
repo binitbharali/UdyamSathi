@@ -1,0 +1,21 @@
+/* Responsive helper rules */
+@media (max-width: 768px) {
+  .hero-headline {
+    font-size: 2rem !important;
+  }
+  .max-w-85 {
+    max-width: 95%;
+  }
+  .border-end-md {
+    border-right: none !important;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .border-end-md {
+    border-right: 1px solid #e2e8f0;
+  }
+}
